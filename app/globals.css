@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #040405;
+  --color-foreground: #f1f5f9;
+  --color-zinc-150: #e8e8ec;
+  --color-zinc-250: #d1d1d6;
+  --color-zinc-350: #a8a8b3;
+  --color-zinc-450: #7a7a85;
+  --color-zinc-550: #5a5a65;
+  --color-zinc-650: #4a4a55;
+  --color-zinc-750: #333338;
+  --color-zinc-850: #1f1f23;
+  --color-violet-450: #9b7dff;
+  --color-violet-650: #6d28d9;
+  --color-violet-850: #3b0f7a;
+  --color-indigo-550: #5b5bd6;
+  --color-indigo-650: #4338ca;
+  --color-amber-550: #d97706;
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+body {
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background: #040405;
+  color: #f1f5f9;
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.light body,
+body.light-mode {
+  background: #fafafa;
+  color: #18181b;
+}
+
+html.light {
+  background: #fafafa;
+}
+
+html.light body {
+  background: #fafafa;
+  color: #18181b;
+}
+
+html.light .bg-white\/5 { background-color: rgba(0,0,0,0.03); }
+html.light .bg-white\/10 { background-color: rgba(0,0,0,0.05); }
+html.light .border-white\/10 { border-color: rgba(0,0,0,0.08); }
+html.light .border-white\/60 { border-color: rgba(0,0,0,0.1); }
+html.light .text-zinc-300 { color: #3f3f46; }
+html.light .text-zinc-400 { color: #52525b; }
+html.light .text-zinc-500 { color: #71717a; }
+html.light .text-zinc-600 { color: #a1a1aa; }
+html.light .text-white { color: #18181b; }
+html.light .bg-zinc-900\/80 { background-color: #ffffff; }
+html.light .bg-zinc-900\/60 { background-color: rgba(255,255,255,0.9); }
+html.light .bg-zinc-900 { background-color: #f4f4f5; }
+html.light .bg-black { background-color: #18181b; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.15); }
+
+.light ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); }
+.light ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.2); }
+
+.glow-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-orb-purple { background: radial-gradient(circle, rgba(139,92,246,0.15), transparent 70%); }
+.glow-orb-emerald { background: radial-gradient(circle, rgba(16,185,129,0.1), transparent 70%); }
+
+.animate-pulse-slow {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.05) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.glass-panel {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.light .glass-panel {
+  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+.league-shelf::-webkit-scrollbar { display: none; }
+.league-shelf { -ms-overflow-style: none; scrollbar-width: none; }
